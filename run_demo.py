@@ -57,7 +57,7 @@ except ImportError:
 logger = logging.getLogger('run_demo')
 
 DEMO_TITLE = 'Pelican Cycling'
-DEFAULT_DEPLOY_URL = 'https://deploy.cloud.run/?git_repo=https%3A%2F%2Fgithub.com%2Fokmatija%2Fpelican-cycling'
+DEFAULT_DEPLOY_URL = 'https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2Fokmatija%2Fpelican-cycling&cloudshell_git_branch=main&cloudshell_tutorial=DEPLOY.md&show=terminal'
 PLUGIN_FILES = ('sim_plugin.py', 'viewer_plugin.py')
 DEFAULT_SCENE_FILE = ''
 SOURCE_PACKAGE_NAME = 'pelican_cycling'
@@ -464,7 +464,7 @@ def main(argv: list[str] | None = None) -> int:
       '--deploy_url',
       type=str,
       default=os.environ.get('CLOUD_RUN_DEPLOY_URL', DEFAULT_DEPLOY_URL),
-      help='Optional deploy.cloud.run URL for the session-full button.',
+      help='Optional Open in Cloud Shell URL for the session-full button.',
   )
   parser.add_argument(
       '--smoke_test_steps',
