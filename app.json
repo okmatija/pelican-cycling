@@ -1,0 +1,11 @@
+{
+  "name": "pelican-cycling",
+  "options": {
+    "memory": "2Gi",
+    "cpu": "1",
+    "concurrency": 16,
+    "max-instances": 1,
+    "port": 8080,
+    "allow-unauthenticated": true
+  }
+}

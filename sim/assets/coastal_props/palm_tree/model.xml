@@ -1,0 +1,54 @@
+<mujoco model="palm_tree">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <default>
+    <default class="visual">
+      <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" mass="0"/>
+    </default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="1" condim="4" friction="0.750 0.0200 0.0050" solref="0.005 1" solimp="0.95 0.99 0.001" margin="0" rgba="0.20 0.75 0.35 0.45"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="palm_trunk_basecolor" type="2d" file="palm_trunk_basecolor.png" colorspace="sRGB"/>
+    <texture name="palm_trunk_roughness" type="2d" file="palm_trunk_roughness.png" colorspace="linear"/>
+    <texture name="palm_trunk_metallic" type="2d" file="palm_trunk_metallic.png" colorspace="linear"/>
+    <texture name="palm_trunk_normal" type="2d" file="palm_trunk_normal.png" colorspace="linear"/>
+    <texture name="palm_fronds_basecolor" type="2d" file="palm_fronds_basecolor.png" colorspace="sRGB"/>
+    <texture name="palm_fronds_roughness" type="2d" file="palm_fronds_roughness.png" colorspace="linear"/>
+    <texture name="palm_fronds_metallic" type="2d" file="palm_fronds_metallic.png" colorspace="linear"/>
+    <texture name="palm_fronds_normal" type="2d" file="palm_fronds_normal.png" colorspace="linear"/>
+    <material name="palm_trunk_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="palm_trunk_basecolor" role="rgb"/>
+      <layer texture="palm_trunk_roughness" role="roughness"/>
+      <layer texture="palm_trunk_metallic" role="metallic"/>
+      <layer texture="palm_trunk_normal" role="normal"/>
+    </material>
+    <material name="palm_fronds_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="palm_fronds_basecolor" role="rgb"/>
+      <layer texture="palm_fronds_roughness" role="roughness"/>
+      <layer texture="palm_fronds_metallic" role="metallic"/>
+      <layer texture="palm_fronds_normal" role="normal"/>
+    </material>
+    <mesh name="palm_trunk_vis" file="palm_trunk_vis.obj" inertia="shell"/>
+    <mesh name="palm_fronds_vis" file="palm_fronds_vis.obj" inertia="shell"/>
+    <mesh name="palm_trunk_0_col" file="palm_trunk_0_col.obj" maxhullvert="64"/>
+    <mesh name="palm_trunk_1_col" file="palm_trunk_1_col.obj" maxhullvert="64"/>
+    <mesh name="palm_trunk_2_col" file="palm_trunk_2_col.obj" maxhullvert="64"/>
+    <mesh name="palm_trunk_3_col" file="palm_trunk_3_col.obj" maxhullvert="64"/>
+    <mesh name="palm_crown_col" file="palm_crown_col.obj" maxhullvert="64"/>
+  </asset>
+
+  <worldbody>
+    <body name="palm_tree" pos="0 0 0" quat="1 0 0 0">
+      <geom name="palm_trunk_visual" class="visual" mesh="palm_trunk_vis" material="palm_trunk_mat"/>
+      <geom name="palm_fronds_visual" class="visual" mesh="palm_fronds_vis" material="palm_fronds_mat"/>
+      <geom name="palm_trunk_0_col" class="collision" type="mesh" mesh="palm_trunk_0_col" mass="80.7278" rgba="0.20 0.75 0.35 0.45"/>
+      <geom name="palm_trunk_1_col" class="collision" type="mesh" mesh="palm_trunk_1_col" mass="61.3098" rgba="0.20 0.75 0.35 0.45"/>
+      <geom name="palm_trunk_2_col" class="collision" type="mesh" mesh="palm_trunk_2_col" mass="49.1354" rgba="0.20 0.75 0.35 0.45"/>
+      <geom name="palm_trunk_3_col" class="collision" type="mesh" mesh="palm_trunk_3_col" mass="51.5589" rgba="0.20 0.75 0.35 0.45"/>
+      <geom name="palm_crown_col" class="collision" type="mesh" mesh="palm_crown_col" mass="177.2682" rgba="0.25 0.55 0.90 0.40"/>
+    </body>
+  </worldbody>
+</mujoco>

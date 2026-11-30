@@ -1,0 +1,36 @@
+<mujoco model="fresh_mackerel">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <default>
+    <default class="visual">
+      <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" mass="0"/>
+    </default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="1" condim="4" friction="0.550 0.0150 0.0050" solref="0.005 1" solimp="0.95 0.99 0.001" margin="0" rgba="0.20 0.75 0.35 0.45"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="mackerel_body_basecolor" type="2d" file="mackerel_body_basecolor.png" colorspace="sRGB"/>
+    <texture name="mackerel_body_roughness" type="2d" file="mackerel_body_roughness.png" colorspace="linear"/>
+    <texture name="mackerel_body_metallic" type="2d" file="mackerel_body_metallic.png" colorspace="linear"/>
+    <texture name="mackerel_body_normal" type="2d" file="mackerel_body_normal.png" colorspace="linear"/>
+    <material name="mackerel_skin_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="mackerel_body_basecolor" role="rgb"/>
+      <layer texture="mackerel_body_roughness" role="roughness"/>
+      <layer texture="mackerel_body_metallic" role="metallic"/>
+      <layer texture="mackerel_body_normal" role="normal"/>
+    </material>
+    <mesh name="mackerel_body_vis" file="mackerel_body_vis.obj" inertia="shell"/>
+    <mesh name="mackerel_front_col" file="mackerel_front_col.obj" maxhullvert="64"/>
+    <mesh name="mackerel_tail_col" file="mackerel_tail_col.obj" maxhullvert="64"/>
+  </asset>
+
+  <worldbody>
+    <body name="fresh_mackerel" pos="0 0 0" quat="1 0 0 0">
+      <geom name="mackerel_body_visual" class="visual" mesh="mackerel_body_vis" material="mackerel_skin_mat"/>
+      <geom name="mackerel_front_col" class="collision" type="mesh" mesh="mackerel_front_col" mass="0.1640" rgba="0.20 0.75 0.35 0.45"/>
+      <geom name="mackerel_tail_col" class="collision" type="mesh" mesh="mackerel_tail_col" mass="0.0560" rgba="0.25 0.55 0.90 0.45"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,54 @@
+<mujoco model="coastal_bench">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <default>
+    <default class="visual">
+      <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" mass="0"/>
+    </default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="1" condim="4" friction="0.750 0.0200 0.0050" solref="0.005 1" solimp="0.95 0.99 0.001" margin="0" rgba="0.20 0.75 0.35 0.45"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="bench_slats_basecolor" type="2d" file="bench_slats_basecolor.png" colorspace="sRGB"/>
+    <texture name="bench_slats_roughness" type="2d" file="bench_slats_roughness.png" colorspace="linear"/>
+    <texture name="bench_slats_metallic" type="2d" file="bench_slats_metallic.png" colorspace="linear"/>
+    <texture name="bench_slats_normal" type="2d" file="bench_slats_normal.png" colorspace="linear"/>
+    <texture name="bench_iron_basecolor" type="2d" file="bench_iron_basecolor.png" colorspace="sRGB"/>
+    <texture name="bench_iron_roughness" type="2d" file="bench_iron_roughness.png" colorspace="linear"/>
+    <texture name="bench_iron_metallic" type="2d" file="bench_iron_metallic.png" colorspace="linear"/>
+    <texture name="bench_iron_normal" type="2d" file="bench_iron_normal.png" colorspace="linear"/>
+    <material name="bench_slats_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="bench_slats_basecolor" role="rgb"/>
+      <layer texture="bench_slats_roughness" role="roughness"/>
+      <layer texture="bench_slats_metallic" role="metallic"/>
+      <layer texture="bench_slats_normal" role="normal"/>
+    </material>
+    <material name="bench_iron_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="bench_iron_basecolor" role="rgb"/>
+      <layer texture="bench_iron_roughness" role="roughness"/>
+      <layer texture="bench_iron_metallic" role="metallic"/>
+      <layer texture="bench_iron_normal" role="normal"/>
+    </material>
+    <mesh name="bench_slats_vis" file="bench_slats_vis.obj" inertia="shell"/>
+    <mesh name="bench_iron_vis" file="bench_iron_vis.obj" inertia="shell"/>
+    <mesh name="bench_seat_col" file="bench_seat_col.obj" maxhullvert="64"/>
+    <mesh name="bench_back_col" file="bench_back_col.obj" maxhullvert="64"/>
+    <mesh name="bench_center_brace_col" file="bench_center_brace_col.obj" maxhullvert="64"/>
+    <mesh name="bench_left_frame_col" file="bench_left_frame_col.obj" maxhullvert="64"/>
+    <mesh name="bench_right_frame_col" file="bench_right_frame_col.obj" maxhullvert="64"/>
+  </asset>
+
+  <worldbody>
+    <body name="coastal_bench" pos="0 0 0" quat="1 0 0 0">
+      <geom name="bench_slats_visual" class="visual" mesh="bench_slats_vis" material="bench_slats_mat"/>
+      <geom name="bench_iron_visual" class="visual" mesh="bench_iron_vis" material="bench_iron_mat"/>
+      <geom name="bench_seat_col" class="collision" type="mesh" mesh="bench_seat_col" mass="6.0453" rgba="0.25 0.55 0.90 0.45"/>
+      <geom name="bench_back_col" class="collision" type="mesh" mesh="bench_back_col" mass="4.1652" rgba="0.25 0.55 0.90 0.45"/>
+      <geom name="bench_center_brace_col" class="collision" type="mesh" mesh="bench_center_brace_col" mass="3.1069" rgba="0.95 0.55 0.15 0.45"/>
+      <geom name="bench_left_frame_col" class="collision" type="mesh" mesh="bench_left_frame_col" mass="10.3413" rgba="0.20 0.75 0.35 0.45"/>
+      <geom name="bench_right_frame_col" class="collision" type="mesh" mesh="bench_right_frame_col" mass="10.3413" rgba="0.20 0.75 0.35 0.45"/>
+    </body>
+  </worldbody>
+</mujoco>

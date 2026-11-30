@@ -1,0 +1,48 @@
+<mujoco model="beach_umbrella">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <default>
+    <default class="visual">
+      <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" mass="0"/>
+    </default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="1" condim="4" friction="0.750 0.0200 0.0050" solref="0.005 1" solimp="0.95 0.99 0.001" margin="0" rgba="0.20 0.75 0.35 0.45"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="umbrella_canopy_basecolor" type="2d" file="umbrella_canopy_basecolor.png" colorspace="sRGB"/>
+    <texture name="umbrella_canopy_roughness" type="2d" file="umbrella_canopy_roughness.png" colorspace="linear"/>
+    <texture name="umbrella_canopy_metallic" type="2d" file="umbrella_canopy_metallic.png" colorspace="linear"/>
+    <texture name="umbrella_canopy_normal" type="2d" file="umbrella_canopy_normal.png" colorspace="linear"/>
+    <texture name="umbrella_pole_basecolor" type="2d" file="umbrella_pole_basecolor.png" colorspace="sRGB"/>
+    <texture name="umbrella_pole_roughness" type="2d" file="umbrella_pole_roughness.png" colorspace="linear"/>
+    <texture name="umbrella_pole_metallic" type="2d" file="umbrella_pole_metallic.png" colorspace="linear"/>
+    <texture name="umbrella_pole_normal" type="2d" file="umbrella_pole_normal.png" colorspace="linear"/>
+    <material name="umbrella_canopy_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="umbrella_canopy_basecolor" role="rgb"/>
+      <layer texture="umbrella_canopy_roughness" role="roughness"/>
+      <layer texture="umbrella_canopy_metallic" role="metallic"/>
+      <layer texture="umbrella_canopy_normal" role="normal"/>
+    </material>
+    <material name="umbrella_pole_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="umbrella_pole_basecolor" role="rgb"/>
+      <layer texture="umbrella_pole_roughness" role="roughness"/>
+      <layer texture="umbrella_pole_metallic" role="metallic"/>
+      <layer texture="umbrella_pole_normal" role="normal"/>
+    </material>
+    <mesh name="umbrella_canopy_vis" file="umbrella_canopy_vis.obj" inertia="shell"/>
+    <mesh name="umbrella_pole_vis" file="umbrella_pole_vis.obj" inertia="shell"/>
+    <mesh name="umbrella_canopy_col" file="umbrella_canopy_col.obj" maxhullvert="64"/>
+  </asset>
+
+  <worldbody>
+    <body name="beach_umbrella" pos="0 0 0" quat="1 0 0 0">
+      <geom name="umbrella_canopy_visual" class="visual" mesh="umbrella_canopy_vis" material="umbrella_canopy_mat"/>
+      <geom name="umbrella_pole_visual" class="visual" mesh="umbrella_pole_vis" material="umbrella_pole_mat"/>
+      <geom name="umbrella_base_col" class="collision" type="cylinder" pos="0.0000 0.0000 0.0280" size="0.1650 0.0280" mass="3.3316" rgba="0.20 0.75 0.35 0.45"/>
+      <geom name="umbrella_pole_col" class="collision" type="cylinder" pos="0.0000 0.0000 1.2000" size="0.0250 1.1500" mass="0.6981" rgba="0.95 0.55 0.15 0.45"/>
+      <geom name="umbrella_canopy_col" class="collision" type="mesh" mesh="umbrella_canopy_col" mass="1.4704" rgba="0.25 0.55 0.90 0.40"/>
+    </body>
+  </worldbody>
+</mujoco>

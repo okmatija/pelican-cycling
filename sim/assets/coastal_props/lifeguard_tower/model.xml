@@ -1,0 +1,83 @@
+<mujoco model="lifeguard_tower">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <default>
+    <default class="visual">
+      <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" mass="0"/>
+    </default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="1" condim="4" friction="0.750 0.0200 0.0050" solref="0.005 1" solimp="0.95 0.99 0.001" margin="0" rgba="0.20 0.75 0.35 0.45"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="tower_timber_basecolor" type="2d" file="tower_timber_basecolor.png" colorspace="sRGB"/>
+    <texture name="tower_timber_roughness" type="2d" file="tower_timber_roughness.png" colorspace="linear"/>
+    <texture name="tower_timber_metallic" type="2d" file="tower_timber_metallic.png" colorspace="linear"/>
+    <texture name="tower_timber_normal" type="2d" file="tower_timber_normal.png" colorspace="linear"/>
+    <texture name="tower_cabin_basecolor" type="2d" file="tower_cabin_basecolor.png" colorspace="sRGB"/>
+    <texture name="tower_cabin_roughness" type="2d" file="tower_cabin_roughness.png" colorspace="linear"/>
+    <texture name="tower_cabin_metallic" type="2d" file="tower_cabin_metallic.png" colorspace="linear"/>
+    <texture name="tower_cabin_normal" type="2d" file="tower_cabin_normal.png" colorspace="linear"/>
+    <texture name="tower_buoy_basecolor" type="2d" file="tower_buoy_basecolor.png" colorspace="sRGB"/>
+    <texture name="tower_buoy_roughness" type="2d" file="tower_buoy_roughness.png" colorspace="linear"/>
+    <texture name="tower_buoy_metallic" type="2d" file="tower_buoy_metallic.png" colorspace="linear"/>
+    <texture name="tower_buoy_normal" type="2d" file="tower_buoy_normal.png" colorspace="linear"/>
+    <material name="tower_timber_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="tower_timber_basecolor" role="rgb"/>
+      <layer texture="tower_timber_roughness" role="roughness"/>
+      <layer texture="tower_timber_metallic" role="metallic"/>
+      <layer texture="tower_timber_normal" role="normal"/>
+    </material>
+    <material name="tower_cabin_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="tower_cabin_basecolor" role="rgb"/>
+      <layer texture="tower_cabin_roughness" role="roughness"/>
+      <layer texture="tower_cabin_metallic" role="metallic"/>
+      <layer texture="tower_cabin_normal" role="normal"/>
+    </material>
+    <material name="tower_buoy_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="tower_buoy_basecolor" role="rgb"/>
+      <layer texture="tower_buoy_roughness" role="roughness"/>
+      <layer texture="tower_buoy_metallic" role="metallic"/>
+      <layer texture="tower_buoy_normal" role="normal"/>
+    </material>
+    <material name="tower_glass_mat" rgba="0.180 0.360 0.480 0.760" metallic="0.180" roughness="0.060" specular="0.950"/>
+    <mesh name="tower_timber_vis" file="tower_timber_vis.obj" inertia="shell"/>
+    <mesh name="tower_cabin_vis" file="tower_cabin_vis.obj" inertia="shell"/>
+    <mesh name="tower_buoy_vis" file="tower_buoy_vis.obj" inertia="shell"/>
+    <mesh name="tower_glass_vis" file="tower_glass_vis.obj" inertia="shell"/>
+    <mesh name="tower_ladder_col" file="tower_ladder_col.obj" maxhullvert="64"/>
+    <mesh name="tower_visor_front_col" file="tower_visor_front_col.obj" maxhullvert="64"/>
+    <mesh name="tower_visor_left_col" file="tower_visor_left_col.obj" maxhullvert="64"/>
+    <mesh name="tower_visor_right_col" file="tower_visor_right_col.obj" maxhullvert="64"/>
+    <mesh name="tower_roof_col" file="tower_roof_col.obj" maxhullvert="64"/>
+  </asset>
+
+  <worldbody>
+    <body name="lifeguard_tower" pos="0 0 0" quat="1 0 0 0">
+      <geom name="tower_timber_visual" class="visual" mesh="tower_timber_vis" material="tower_timber_mat"/>
+      <geom name="tower_cabin_visual" class="visual" mesh="tower_cabin_vis" material="tower_cabin_mat"/>
+      <geom name="tower_buoy_visual" class="visual" mesh="tower_buoy_vis" material="tower_buoy_mat"/>
+      <geom name="tower_glass_visual" class="visual" mesh="tower_glass_vis" material="tower_glass_mat"/>
+      <geom name="tower_piling_bl_col" class="collision" type="box" pos="-1.0506 -1.0506 0.9000" size="0.1100 0.1100 0.9000" mass="22.2817" rgba="0.20 0.75 0.35 0.45"/>
+      <geom name="tower_piling_fl_col" class="collision" type="box" pos="1.0506 -1.0506 0.9000" size="0.1100 0.1100 0.9000" mass="22.2817" rgba="0.20 0.75 0.35 0.45"/>
+      <geom name="tower_piling_fr_col" class="collision" type="box" pos="1.0506 1.0506 0.9000" size="0.1100 0.1100 0.9000" mass="22.2817" rgba="0.20 0.75 0.35 0.45"/>
+      <geom name="tower_piling_br_col" class="collision" type="box" pos="-1.0506 1.0506 0.9000" size="0.1100 0.1100 0.9000" mass="22.2817" rgba="0.20 0.75 0.35 0.45"/>
+      <geom name="tower_xbrace_back_col" class="collision" type="box" pos="-1.0400 0.0000 0.9100" size="0.0800 1.0400 0.7800" mass="33.1954" rgba="0.20 0.75 0.35 0.38"/>
+      <geom name="tower_xbrace_left_col" class="collision" type="box" pos="0.0000 1.0400 0.9100" size="1.0400 0.0800 0.7800" mass="33.1954" rgba="0.20 0.75 0.35 0.38"/>
+      <geom name="tower_xbrace_right_col" class="collision" type="box" pos="0.0000 -1.0400 0.9100" size="1.0400 0.0800 0.7800" mass="33.1954" rgba="0.20 0.75 0.35 0.38"/>
+      <geom name="tower_ladder_col" class="collision" type="mesh" mesh="tower_ladder_col" mass="11.2775" rgba="0.95 0.55 0.15 0.45"/>
+      <geom name="tower_deck_col" class="collision" type="box" pos="0.0000 0.0000 1.7500" size="1.2000 1.2000 0.1100" mass="254.6474" rgba="0.25 0.55 0.90 0.45"/>
+      <geom name="tower_rail_back_col" class="collision" type="box" pos="-1.1400 0.0000 2.3300" size="0.0550 1.1800 0.4700" mass="11.1448" rgba="0.90 0.80 0.15 0.42"/>
+      <geom name="tower_rail_left_col" class="collision" type="box" pos="0.0000 1.1400 2.3300" size="1.1800 0.0550 0.4700" mass="11.1448" rgba="0.90 0.80 0.15 0.42"/>
+      <geom name="tower_rail_right_col" class="collision" type="box" pos="0.0000 -1.1400 2.3300" size="1.1800 0.0550 0.4700" mass="11.1448" rgba="0.90 0.80 0.15 0.42"/>
+      <geom name="tower_rail_front_buoy_col" class="collision" type="box" pos="1.1900 0.4400 2.3400" size="0.1300 0.7600 0.4800" mass="15.2480" rgba="0.90 0.80 0.15 0.42"/>
+      <geom name="tower_rail_front_stub_col" class="collision" type="box" pos="1.1400 -1.0300 2.3400" size="0.0600 0.1600 0.4800" mass="1.6836" rgba="0.90 0.80 0.15 0.42"/>
+      <geom name="tower_cabin_col" class="collision" type="box" pos="-0.1700 0.0000 2.8600" size="0.7900 0.9200 1.0000" mass="318.6601" rgba="0.25 0.55 0.90 0.45"/>
+      <geom name="tower_visor_front_col" class="collision" type="mesh" mesh="tower_visor_front_col" mass="12.7140" rgba="0.95 0.55 0.15 0.42"/>
+      <geom name="tower_visor_left_col" class="collision" type="mesh" mesh="tower_visor_left_col" mass="9.4877" rgba="0.95 0.55 0.15 0.42"/>
+      <geom name="tower_visor_right_col" class="collision" type="mesh" mesh="tower_visor_right_col" mass="9.4877" rgba="0.95 0.55 0.15 0.42"/>
+      <geom name="tower_roof_col" class="collision" type="mesh" mesh="tower_roof_col" mass="94.6467" rgba="0.95 0.55 0.15 0.45"/>
+    </body>
+  </worldbody>
+</mujoco>

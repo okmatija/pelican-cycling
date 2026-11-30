@@ -1,0 +1,273 @@
+<mujoco model="coastal_bicycle">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true" />
+  <default>
+    <default class="coastal_bicycle">
+      <joint damping="0.03" armature="0.005" />
+      <default class="visual">
+        <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" mass="0" />
+      </default>
+      <default class="collision">
+        <geom group="3" contype="1" conaffinity="1" condim="4" friction="0.75 0.02 0.005" solref="0.004 1" solimp="0.95 0.99 0.001" margin="0" rgba="0.20 0.75 0.35 0.45" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <texture name="seafoam_enamel_basecolor" type="2d" file="seafoam_enamel_basecolor.png" colorspace="sRGB" />
+    <texture name="seafoam_enamel_roughness" type="2d" file="seafoam_enamel_roughness.png" colorspace="linear" />
+    <texture name="seafoam_enamel_metallic" type="2d" file="seafoam_enamel_metallic.png" colorspace="linear" />
+    <texture name="seafoam_enamel_normal" type="2d" file="seafoam_enamel_normal.png" colorspace="linear" />
+    <material name="seafoam_enamel_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="seafoam_enamel_basecolor" role="rgb" />
+      <layer texture="seafoam_enamel_roughness" role="roughness" />
+      <layer texture="seafoam_enamel_metallic" role="metallic" />
+      <layer texture="seafoam_enamel_normal" role="normal" />
+    </material>
+    <texture name="polished_chrome_basecolor" type="2d" file="polished_chrome_basecolor.png" colorspace="sRGB" />
+    <texture name="polished_chrome_roughness" type="2d" file="polished_chrome_roughness.png" colorspace="linear" />
+    <texture name="polished_chrome_metallic" type="2d" file="polished_chrome_metallic.png" colorspace="linear" />
+    <texture name="polished_chrome_normal" type="2d" file="polished_chrome_normal.png" colorspace="linear" />
+    <material name="polished_chrome_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="polished_chrome_basecolor" role="rgb" />
+      <layer texture="polished_chrome_roughness" role="roughness" />
+      <layer texture="polished_chrome_metallic" role="metallic" />
+      <layer texture="polished_chrome_normal" role="normal" />
+    </material>
+    <texture name="polished_brass_basecolor" type="2d" file="polished_brass_basecolor.png" colorspace="sRGB" />
+    <texture name="polished_brass_roughness" type="2d" file="polished_brass_roughness.png" colorspace="linear" />
+    <texture name="polished_brass_metallic" type="2d" file="polished_brass_metallic.png" colorspace="linear" />
+    <texture name="polished_brass_normal" type="2d" file="polished_brass_normal.png" colorspace="linear" />
+    <material name="polished_brass_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="polished_brass_basecolor" role="rgb" />
+      <layer texture="polished_brass_roughness" role="roughness" />
+      <layer texture="polished_brass_metallic" role="metallic" />
+      <layer texture="polished_brass_normal" role="normal" />
+    </material>
+    <texture name="drivetrain_steel_basecolor" type="2d" file="drivetrain_steel_basecolor.png" colorspace="sRGB" />
+    <texture name="drivetrain_steel_roughness" type="2d" file="drivetrain_steel_roughness.png" colorspace="linear" />
+    <texture name="drivetrain_steel_metallic" type="2d" file="drivetrain_steel_metallic.png" colorspace="linear" />
+    <texture name="drivetrain_steel_normal" type="2d" file="drivetrain_steel_normal.png" colorspace="linear" />
+    <material name="drivetrain_steel_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="drivetrain_steel_basecolor" role="rgb" />
+      <layer texture="drivetrain_steel_roughness" role="roughness" />
+      <layer texture="drivetrain_steel_metallic" role="metallic" />
+      <layer texture="drivetrain_steel_normal" role="normal" />
+    </material>
+    <texture name="dark_rubber_basecolor" type="2d" file="dark_rubber_basecolor.png" colorspace="sRGB" />
+    <texture name="dark_rubber_roughness" type="2d" file="dark_rubber_roughness.png" colorspace="linear" />
+    <texture name="dark_rubber_metallic" type="2d" file="dark_rubber_metallic.png" colorspace="linear" />
+    <texture name="dark_rubber_normal" type="2d" file="dark_rubber_normal.png" colorspace="linear" />
+    <material name="dark_rubber_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="dark_rubber_basecolor" role="rgb" />
+      <layer texture="dark_rubber_roughness" role="roughness" />
+      <layer texture="dark_rubber_metallic" role="metallic" />
+      <layer texture="dark_rubber_normal" role="normal" />
+    </material>
+    <texture name="ruby_reflector_basecolor" type="2d" file="ruby_reflector_basecolor.png" colorspace="sRGB" />
+    <texture name="ruby_reflector_roughness" type="2d" file="ruby_reflector_roughness.png" colorspace="linear" />
+    <texture name="ruby_reflector_metallic" type="2d" file="ruby_reflector_metallic.png" colorspace="linear" />
+    <texture name="ruby_reflector_normal" type="2d" file="ruby_reflector_normal.png" colorspace="linear" />
+    <material name="ruby_reflector_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="ruby_reflector_basecolor" role="rgb" />
+      <layer texture="ruby_reflector_roughness" role="roughness" />
+      <layer texture="ruby_reflector_metallic" role="metallic" />
+      <layer texture="ruby_reflector_normal" role="normal" />
+    </material>
+    <texture name="amber_reflector_basecolor" type="2d" file="amber_reflector_basecolor.png" colorspace="sRGB" />
+    <texture name="amber_reflector_roughness" type="2d" file="amber_reflector_roughness.png" colorspace="linear" />
+    <texture name="amber_reflector_metallic" type="2d" file="amber_reflector_metallic.png" colorspace="linear" />
+    <texture name="amber_reflector_normal" type="2d" file="amber_reflector_normal.png" colorspace="linear" />
+    <material name="amber_reflector_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="amber_reflector_basecolor" role="rgb" />
+      <layer texture="amber_reflector_roughness" role="roughness" />
+      <layer texture="amber_reflector_metallic" role="metallic" />
+      <layer texture="amber_reflector_normal" role="normal" />
+    </material>
+    <texture name="whitewall_tire_basecolor" type="2d" file="whitewall_tire_basecolor.png" colorspace="sRGB" />
+    <texture name="whitewall_tire_roughness" type="2d" file="whitewall_tire_roughness.png" colorspace="linear" />
+    <texture name="whitewall_tire_normal" type="2d" file="whitewall_tire_normal.png" colorspace="linear" />
+    <material name="whitewall_tire_mat" rgba="1 1 1 1" metallic="0.0" roughness="1.0">
+      <layer texture="whitewall_tire_basecolor" role="rgb" />
+      <layer texture="whitewall_tire_roughness" role="roughness" />
+      <layer texture="whitewall_tire_normal" role="normal" />
+    </material>
+    <texture name="honey_wicker_basecolor" type="2d" file="honey_wicker_basecolor.png" colorspace="sRGB" />
+    <texture name="honey_wicker_roughness" type="2d" file="honey_wicker_roughness.png" colorspace="linear" />
+    <texture name="honey_wicker_normal" type="2d" file="honey_wicker_normal.png" colorspace="linear" />
+    <material name="honey_wicker_mat" rgba="1 1 1 1" metallic="0.0" roughness="1.0">
+      <layer texture="honey_wicker_basecolor" role="rgb" />
+      <layer texture="honey_wicker_roughness" role="roughness" />
+      <layer texture="honey_wicker_normal" role="normal" />
+    </material>
+    <texture name="saddle_leather_basecolor" type="2d" file="saddle_leather_basecolor.png" colorspace="sRGB" />
+    <texture name="saddle_leather_roughness" type="2d" file="saddle_leather_roughness.png" colorspace="linear" />
+    <texture name="saddle_leather_normal" type="2d" file="saddle_leather_normal.png" colorspace="linear" />
+    <material name="saddle_leather_mat" rgba="1 1 1 1" metallic="0.0" roughness="1.0">
+      <layer texture="saddle_leather_basecolor" role="rgb" />
+      <layer texture="saddle_leather_roughness" role="roughness" />
+      <layer texture="saddle_leather_normal" role="normal" />
+    </material>
+    <texture name="grip_leather_basecolor" type="2d" file="grip_leather_basecolor.png" colorspace="sRGB" />
+    <texture name="grip_leather_roughness" type="2d" file="grip_leather_roughness.png" colorspace="linear" />
+    <texture name="grip_leather_normal" type="2d" file="grip_leather_normal.png" colorspace="linear" />
+    <material name="grip_leather_mat" rgba="1 1 1 1" metallic="0.0" roughness="1.0">
+      <layer texture="grip_leather_basecolor" role="rgb" />
+      <layer texture="grip_leather_roughness" role="roughness" />
+      <layer texture="grip_leather_normal" role="normal" />
+    </material>
+    <material name="headlamp_lens_mat" rgba="1.0 0.96 0.84 1.0" roughness="0.10" metallic="0.0" emission="0.65" />
+    <mesh name="frame_enamel_vis" file="frame_enamel_vis.obj" inertia="shell" />
+    <mesh name="frame_chrome_vis" file="frame_chrome_vis.obj" inertia="shell" />
+    <mesh name="frame_saddle_leather_vis" file="frame_saddle_leather_vis.obj" inertia="shell" />
+    <mesh name="frame_brass_vis" file="frame_brass_vis.obj" inertia="shell" />
+    <mesh name="frame_chain_vis" file="frame_chain_vis.obj" inertia="shell" />
+    <mesh name="frame_reflector_vis" file="frame_reflector_vis.obj" inertia="shell" />
+    <mesh name="rear_tire_vis" file="rear_tire_vis.obj" inertia="shell" />
+    <mesh name="rear_wheel_chrome_vis" file="rear_wheel_chrome_vis.obj" inertia="shell" />
+    <mesh name="rear_wheel_brass_vis" file="rear_wheel_brass_vis.obj" inertia="shell" />
+    <mesh name="rear_cassette_vis" file="rear_cassette_vis.obj" inertia="shell" />
+    <mesh name="crankset_chrome_vis" file="crankset_chrome_vis.obj" inertia="shell" />
+    <mesh name="left_pedal_chrome_vis" file="left_pedal_chrome_vis.obj" inertia="shell" />
+    <mesh name="left_pedal_rubber_vis" file="left_pedal_rubber_vis.obj" inertia="shell" />
+    <mesh name="left_pedal_reflector_vis" file="left_pedal_reflector_vis.obj" inertia="shell" />
+    <mesh name="right_pedal_chrome_vis" file="right_pedal_chrome_vis.obj" inertia="shell" />
+    <mesh name="right_pedal_rubber_vis" file="right_pedal_rubber_vis.obj" inertia="shell" />
+    <mesh name="right_pedal_reflector_vis" file="right_pedal_reflector_vis.obj" inertia="shell" />
+    <mesh name="fork_enamel_vis" file="fork_enamel_vis.obj" inertia="shell" />
+    <mesh name="fork_chrome_vis" file="fork_chrome_vis.obj" inertia="shell" />
+    <mesh name="fork_grips_leather_vis" file="fork_grips_leather_vis.obj" inertia="shell" />
+    <mesh name="fork_wicker_basket_vis" file="fork_wicker_basket_vis.obj" inertia="shell" />
+    <mesh name="fork_brass_vis" file="fork_brass_vis.obj" inertia="shell" />
+    <mesh name="fork_headlamp_lens_vis" file="fork_headlamp_lens_vis.obj" inertia="shell" />
+    <mesh name="bell_hammer_brass_vis" file="bell_hammer_brass_vis.obj" inertia="shell" />
+    <mesh name="front_tire_vis" file="front_tire_vis.obj" inertia="shell" />
+    <mesh name="front_wheel_chrome_vis" file="front_wheel_chrome_vis.obj" inertia="shell" />
+    <mesh name="front_wheel_brass_vis" file="front_wheel_brass_vis.obj" inertia="shell" />
+    <mesh name="frame_saddle_col" file="frame_saddle_col.obj" maxhullvert="64" />
+    <mesh name="frame_rear_fender_col" file="frame_rear_fender_col.obj" maxhullvert="64" />
+  </asset>
+  <worldbody>
+    <body name="bicycle_frame" pos="0 0 0" quat="1 0 0 0" childclass="coastal_bicycle">
+      <site name="saddle_mount_site" group="4" type="sphere" pos="-0.195 0 0.855" size="0.018" rgba="0.15 0.80 0.85 0.40" />
+      <geom name="frame_enamel_geom" class="visual" mesh="frame_enamel_vis" material="seafoam_enamel_mat" />
+      <geom name="frame_chrome_geom" class="visual" mesh="frame_chrome_vis" material="polished_chrome_mat" />
+      <geom name="frame_saddle_leather_geom" class="visual" mesh="frame_saddle_leather_vis" material="saddle_leather_mat" />
+      <geom name="frame_brass_geom" class="visual" mesh="frame_brass_vis" material="polished_brass_mat" />
+      <geom name="frame_chain_geom" class="visual" mesh="frame_chain_vis" material="drivetrain_steel_mat" />
+      <geom name="frame_reflector_geom" class="visual" mesh="frame_reflector_vis" material="ruby_reflector_mat" />
+      <geom name="frame_head_tube_col" class="collision" type="capsule" fromto="0.466678 0 0.706704 0.414348 0 0.850477" size="0.0220" mass="0.550" rgba="0.20 0.75 0.35 0.45" />
+      <geom name="frame_top_tube_front_col" class="collision" type="capsule" fromto="0.422 0 0.826 0.14 0 0.808" size="0.0190" mass="0.480" rgba="0.20 0.75 0.35 0.45" />
+      <geom name="frame_top_tube_rear_col" class="collision" type="capsule" fromto="0.14 0 0.808 -0.158 0 0.746" size="0.0190" mass="0.470" rgba="0.20 0.75 0.35 0.45" />
+      <geom name="frame_down_tube_upper_col" class="collision" type="capsule" fromto="0.46 0 0.724 0.265 0 0.53" size="0.0210" mass="0.600" rgba="0.20 0.75 0.35 0.45" />
+      <geom name="frame_down_tube_lower_col" class="collision" type="capsule" fromto="0.265 0 0.53 0 0 0.31" size="0.0210" mass="0.600" rgba="0.20 0.75 0.35 0.45" />
+      <geom name="frame_seat_tube_col" class="collision" type="capsule" fromto="0 0 0.31 -0.17 0 0.78" size="0.0200" mass="1.000" rgba="0.20 0.75 0.35 0.45" />
+      <geom name="frame_bb_shell_col" class="collision" type="capsule" fromto="0 -0.036 0.31 0 0.036 0.31" size="0.0280" mass="0.850" rgba="0.20 0.75 0.35 0.45" />
+      <geom name="frame_rear_stay_left_col" class="collision" type="capsule" fromto="0 0.03 0.31 -0.47 0.065 0.34" size="0.0150" mass="0.250" rgba="0.20 0.75 0.35 0.45" />
+      <geom name="frame_rear_stay_right_col" class="collision" type="capsule" fromto="0 -0.03 0.31 -0.47 -0.065 0.34" size="0.0150" mass="0.250" rgba="0.20 0.75 0.35 0.45" />
+      <geom name="frame_seatstay_left_col" class="collision" type="capsule" fromto="-0.158 0.016 0.748 -0.47 0.065 0.34" size="0.0140" mass="0.200" rgba="0.20 0.75 0.35 0.45" />
+      <geom name="frame_seatstay_right_col" class="collision" type="capsule" fromto="-0.158 -0.016 0.748 -0.47 -0.065 0.34" size="0.0140" mass="0.200" rgba="0.20 0.75 0.35 0.45" />
+      <geom name="frame_saddle_col_geom" class="collision" type="mesh" mesh="frame_saddle_col" mass="0.750" rgba="0.90 0.80 0.15 0.50" />
+      <geom name="frame_rear_rack_col" class="collision" type="box" pos="-0.580 0.000 0.736" size="0.225 0.076 0.010" mass="0.550" rgba="0.25 0.55 0.90 0.45" />
+      <geom name="frame_rear_fender_col_geom" class="collision" type="mesh" mesh="frame_rear_fender_col" mass="0.420" rgba="0.25 0.55 0.90 0.45" />
+      <body name="rear_wheel" pos="-0.47 0 0.34">
+        <joint name="rear_wheel_hinge" type="hinge" axis="0 1 0" damping="0.02" armature="0.008" />
+        <geom name="rear_tire_col" class="collision" type="ellipsoid" size="0.340 0.028 0.340" condim="6" friction="1.15 0.025 0.0015" solref="0.004 1" solimp="0.95 0.99 0.001" mass="2.100" rgba="0.20 0.75 0.35 0.45" />
+        <geom name="rear_tire_geom" class="visual" mesh="rear_tire_vis" material="whitewall_tire_mat" />
+        <geom name="rear_wheel_chrome_geom" class="visual" mesh="rear_wheel_chrome_vis" material="polished_chrome_mat" />
+        <geom name="rear_wheel_brass_geom" class="visual" mesh="rear_wheel_brass_vis" material="polished_brass_mat" />
+        <geom name="rear_cassette_geom" class="visual" mesh="rear_cassette_vis" material="drivetrain_steel_mat" />
+      </body>
+      <body name="crankset" pos="0 0 0.31">
+        <joint name="crankset_hinge" type="hinge" axis="0 1 0" damping="0.04" armature="0.006" />
+        <geom name="crankset_chrome_geom" class="visual" mesh="crankset_chrome_vis" material="polished_chrome_mat" />
+        <geom name="crankset_chainring_col" class="collision" type="cylinder" pos="0 -0.055 0" quat="0.707107 0.707107 0 0" size="0.095 0.006" mass="0.540" rgba="0.95 0.55 0.15 0.45" />
+        <geom name="crankset_left_arm_col" class="collision" type="capsule" fromto="0 0.068 0 0.145 0.095 0" size="0.012" mass="0.180" rgba="0.95 0.55 0.15 0.45" />
+        <geom name="crankset_right_arm_col" class="collision" type="capsule" fromto="0 -0.082 0 -0.145 -0.095 0" size="0.012" mass="0.180" rgba="0.95 0.55 0.15 0.45" />
+        <body name="left_pedal" pos="0.145 0.135 0">
+          <joint name="left_pedal_hinge" type="hinge" axis="0 1 0" damping="0.03" armature="0.001" />
+          <site name="left_pedal_top_site" group="4" type="box" pos="0 0 0.015" size="0.045 0.035 0.004" rgba="0.95 0.25 0.25 0.35" />
+          <geom name="left_pedal_chrome_geom" class="visual" mesh="left_pedal_chrome_vis" material="polished_chrome_mat" />
+          <geom name="left_pedal_rubber_geom" class="visual" mesh="left_pedal_rubber_vis" material="dark_rubber_mat" />
+          <geom name="left_pedal_reflector_geom" class="visual" mesh="left_pedal_reflector_vis" material="amber_reflector_mat" />
+          <geom name="left_pedal_col" class="collision" type="box" pos="0 0 0" size="0.0525 0.0425 0.0120" friction="1.0 0.02 0.005" mass="0.250" rgba="0.90 0.80 0.15 0.50" />
+        </body>
+        <body name="right_pedal" pos="-0.145 -0.135 0">
+          <joint name="right_pedal_hinge" type="hinge" axis="0 1 0" damping="0.03" armature="0.001" />
+          <site name="right_pedal_top_site" group="4" type="box" pos="0 0 0.015" size="0.045 0.035 0.004" rgba="0.95 0.25 0.25 0.35" />
+          <geom name="right_pedal_chrome_geom" class="visual" mesh="right_pedal_chrome_vis" material="polished_chrome_mat" />
+          <geom name="right_pedal_rubber_geom" class="visual" mesh="right_pedal_rubber_vis" material="dark_rubber_mat" />
+          <geom name="right_pedal_reflector_geom" class="visual" mesh="right_pedal_reflector_vis" material="amber_reflector_mat" />
+          <geom name="right_pedal_col" class="collision" type="box" pos="0 0 0" size="0.0525 0.0425 0.0120" friction="1.0 0.02 0.005" mass="0.250" rgba="0.90 0.80 0.15 0.50" />
+        </body>
+      </body>
+      <body name="fork_handlebar" pos="0.44 0 0.78">
+        <joint name="steering_hinge" type="hinge" axis="-0.34202014 0 0.93969262" range="-0.78 0.78" damping="0.15" armature="0.015" />
+        <site name="left_grip_site" group="4" type="sphere" pos="-0.24 0.3 0.24" size="0.016" rgba="0.95 0.25 0.25 0.38" />
+        <site name="right_grip_site" group="4" type="sphere" pos="-0.24 -0.3 0.24" size="0.016" rgba="0.95 0.25 0.25 0.38" />
+        <site name="basket_center_site" group="4" type="box" pos="0.115 0 0.085" size="0.095 0.135 0.0825" rgba="0.15 0.80 0.85 0.25" />
+        <site name="bell_site" group="4" type="sphere" pos="-0.14 -0.165 0.245" size="0.015" rgba="0.95 0.75 0.15 0.40" />
+        <site name="headlamp_site" group="4" type="sphere" pos="0.085 0 -0.11" size="0.015" rgba="0.95 0.95 0.40 0.40" />
+        <geom name="fork_enamel_geom" class="visual" mesh="fork_enamel_vis" material="seafoam_enamel_mat" />
+        <geom name="fork_chrome_geom" class="visual" mesh="fork_chrome_vis" material="polished_chrome_mat" />
+        <geom name="fork_grips_leather_geom" class="visual" mesh="fork_grips_leather_vis" material="grip_leather_mat" />
+        <geom name="fork_wicker_basket_geom" class="visual" mesh="fork_wicker_basket_vis" material="honey_wicker_mat" />
+        <geom name="fork_brass_geom" class="visual" mesh="fork_brass_vis" material="polished_brass_mat" />
+        <geom name="fork_headlamp_lens_geom" class="visual" mesh="fork_headlamp_lens_vis" material="headlamp_lens_mat" />
+        <geom name="fork_crown_stem_col" class="collision" type="capsule" fromto="0.033518 0 -0.09209 -0.048 0 0.215" size="0.0200" mass="0.450" rgba="0.95 0.55 0.15 0.45" />
+        <geom name="fork_blade_left_col" class="collision" type="capsule" fromto="0.033518 0.052 -0.09209 0.2 0.052 -0.44" size="0.0160" mass="0.300" rgba="0.95 0.55 0.15 0.45" />
+        <geom name="fork_blade_right_col" class="collision" type="capsule" fromto="0.033518 -0.052 -0.09209 0.2 -0.052 -0.44" size="0.0160" mass="0.300" rgba="0.95 0.55 0.15 0.45" />
+        <geom name="handlebar_left_inner_col" class="collision" type="capsule" fromto="-0.048 0 0.215 -0.14 0.165 0.232" size="0.0150" mass="0.140" rgba="0.95 0.55 0.15 0.45" />
+        <geom name="handlebar_left_grip_col" class="collision" type="capsule" fromto="-0.14 0.165 0.232 -0.285 0.322 0.236" size="0.0180" mass="0.140" rgba="0.95 0.55 0.15 0.45" />
+        <geom name="handlebar_right_inner_col" class="collision" type="capsule" fromto="-0.048 0 0.215 -0.14 -0.165 0.232" size="0.0150" mass="0.140" rgba="0.95 0.55 0.15 0.45" />
+        <geom name="handlebar_right_grip_col" class="collision" type="capsule" fromto="-0.14 -0.165 0.232 -0.285 -0.322 0.236" size="0.0180" mass="0.140" rgba="0.95 0.55 0.15 0.45" />
+        <geom name="headlamp_col" class="collision" type="capsule" fromto="0.158 0 -0.044 0.222 0 -0.044" size="0.028" mass="0.140" rgba="0.95 0.55 0.15 0.45" />
+        <geom name="basket_bottom_col" class="collision" type="box" pos="0.115 0 -0.0045" size="0.109 0.149 0.007" friction="0.85 0.02 0.005" mass="0.230" rgba="0.25 0.55 0.90 0.45" />
+        <geom name="basket_wall_front_col" class="collision" type="box" pos="0.217 0 0.0815" size="0.007 0.149 0.093" friction="0.85 0.02 0.005" mass="0.140" rgba="0.25 0.55 0.90 0.45" />
+        <geom name="basket_wall_back_col" class="collision" type="box" pos="0.013 0 0.0815" size="0.007 0.149 0.093" friction="0.85 0.02 0.005" mass="0.140" rgba="0.25 0.55 0.90 0.45" />
+        <geom name="basket_wall_left_col" class="collision" type="box" pos="0.115 0.142 0.0815" size="0.109 0.007 0.093" friction="0.85 0.02 0.005" mass="0.120" rgba="0.25 0.55 0.90 0.45" />
+        <geom name="basket_wall_right_col" class="collision" type="box" pos="0.115 -0.142 0.0815" size="0.109 0.007 0.093" friction="0.85 0.02 0.005" mass="0.120" rgba="0.25 0.55 0.90 0.45" />
+        <body name="bell_hammer" pos="-0.155 -0.15 0.245">
+          <joint name="bell_hammer_hinge" type="hinge" axis="0 0 1" range="-0.5 0.5" stiffness="0.5" damping="0.02" />
+          <geom name="bell_hammer_brass_geom" class="visual" mesh="bell_hammer_brass_vis" material="polished_brass_mat" />
+          <geom name="bell_hammer_col" class="collision" type="capsule" fromto="0 0 0 -0.024 0.012 0" size="0.006" mass="0.030" rgba="0.95 0.55 0.15 0.55" />
+        </body>
+        <body name="front_wheel" pos="0.2 0 -0.44">
+          <joint name="front_wheel_hinge" type="hinge" axis="0 1 0" damping="0.02" armature="0.008" />
+          <geom name="front_tire_col" class="collision" type="ellipsoid" size="0.340 0.028 0.340" condim="6" friction="1.15 0.025 0.0015" solref="0.004 1" solimp="0.95 0.99 0.001" mass="2.000" rgba="0.20 0.75 0.35 0.45" />
+          <geom name="front_tire_geom" class="visual" mesh="front_tire_vis" material="whitewall_tire_mat" />
+          <geom name="front_wheel_chrome_geom" class="visual" mesh="front_wheel_chrome_vis" material="polished_chrome_mat" />
+          <geom name="front_wheel_brass_geom" class="visual" mesh="front_wheel_brass_vis" material="polished_brass_mat" />
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude name="excl_bicycle_frame_rear_wheel" body1="bicycle_frame" body2="rear_wheel" />
+    <exclude name="excl_bicycle_frame_crankset" body1="bicycle_frame" body2="crankset" />
+    <exclude name="excl_bicycle_frame_left_pedal" body1="bicycle_frame" body2="left_pedal" />
+    <exclude name="excl_bicycle_frame_right_pedal" body1="bicycle_frame" body2="right_pedal" />
+    <exclude name="excl_bicycle_frame_fork_handlebar" body1="bicycle_frame" body2="fork_handlebar" />
+    <exclude name="excl_bicycle_frame_bell_hammer" body1="bicycle_frame" body2="bell_hammer" />
+    <exclude name="excl_bicycle_frame_front_wheel" body1="bicycle_frame" body2="front_wheel" />
+    <exclude name="excl_rear_wheel_crankset" body1="rear_wheel" body2="crankset" />
+    <exclude name="excl_rear_wheel_left_pedal" body1="rear_wheel" body2="left_pedal" />
+    <exclude name="excl_rear_wheel_right_pedal" body1="rear_wheel" body2="right_pedal" />
+    <exclude name="excl_rear_wheel_fork_handlebar" body1="rear_wheel" body2="fork_handlebar" />
+    <exclude name="excl_rear_wheel_bell_hammer" body1="rear_wheel" body2="bell_hammer" />
+    <exclude name="excl_rear_wheel_front_wheel" body1="rear_wheel" body2="front_wheel" />
+    <exclude name="excl_crankset_left_pedal" body1="crankset" body2="left_pedal" />
+    <exclude name="excl_crankset_right_pedal" body1="crankset" body2="right_pedal" />
+    <exclude name="excl_crankset_fork_handlebar" body1="crankset" body2="fork_handlebar" />
+    <exclude name="excl_crankset_bell_hammer" body1="crankset" body2="bell_hammer" />
+    <exclude name="excl_crankset_front_wheel" body1="crankset" body2="front_wheel" />
+    <exclude name="excl_left_pedal_right_pedal" body1="left_pedal" body2="right_pedal" />
+    <exclude name="excl_left_pedal_fork_handlebar" body1="left_pedal" body2="fork_handlebar" />
+    <exclude name="excl_left_pedal_bell_hammer" body1="left_pedal" body2="bell_hammer" />
+    <exclude name="excl_left_pedal_front_wheel" body1="left_pedal" body2="front_wheel" />
+    <exclude name="excl_right_pedal_fork_handlebar" body1="right_pedal" body2="fork_handlebar" />
+    <exclude name="excl_right_pedal_bell_hammer" body1="right_pedal" body2="bell_hammer" />
+    <exclude name="excl_right_pedal_front_wheel" body1="right_pedal" body2="front_wheel" />
+    <exclude name="excl_fork_handlebar_bell_hammer" body1="fork_handlebar" body2="bell_hammer" />
+    <exclude name="excl_fork_handlebar_front_wheel" body1="fork_handlebar" body2="front_wheel" />
+    <exclude name="excl_bell_hammer_front_wheel" body1="bell_hammer" body2="front_wheel" />
+  </contact>
+</mujoco>

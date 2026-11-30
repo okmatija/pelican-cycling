@@ -1,0 +1,58 @@
+<mujoco model="coastal_lighthouse">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <default>
+    <default class="visual">
+      <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" mass="0"/>
+    </default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="1" condim="4" friction="0.750 0.0200 0.0050" solref="0.005 1" solimp="0.95 0.99 0.001" margin="0" rgba="0.20 0.75 0.35 0.45"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="lighthouse_masonry_basecolor" type="2d" file="lighthouse_masonry_basecolor.png" colorspace="sRGB"/>
+    <texture name="lighthouse_masonry_roughness" type="2d" file="lighthouse_masonry_roughness.png" colorspace="linear"/>
+    <texture name="lighthouse_masonry_metallic" type="2d" file="lighthouse_masonry_metallic.png" colorspace="linear"/>
+    <texture name="lighthouse_masonry_normal" type="2d" file="lighthouse_masonry_normal.png" colorspace="linear"/>
+    <texture name="lighthouse_ironwork_basecolor" type="2d" file="lighthouse_ironwork_basecolor.png" colorspace="sRGB"/>
+    <texture name="lighthouse_ironwork_roughness" type="2d" file="lighthouse_ironwork_roughness.png" colorspace="linear"/>
+    <texture name="lighthouse_ironwork_metallic" type="2d" file="lighthouse_ironwork_metallic.png" colorspace="linear"/>
+    <texture name="lighthouse_ironwork_normal" type="2d" file="lighthouse_ironwork_normal.png" colorspace="linear"/>
+    <material name="lighthouse_masonry_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="lighthouse_masonry_basecolor" role="rgb"/>
+      <layer texture="lighthouse_masonry_roughness" role="roughness"/>
+      <layer texture="lighthouse_masonry_metallic" role="metallic"/>
+      <layer texture="lighthouse_masonry_normal" role="normal"/>
+    </material>
+    <material name="lighthouse_ironwork_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="lighthouse_ironwork_basecolor" role="rgb"/>
+      <layer texture="lighthouse_ironwork_roughness" role="roughness"/>
+      <layer texture="lighthouse_ironwork_metallic" role="metallic"/>
+      <layer texture="lighthouse_ironwork_normal" role="normal"/>
+    </material>
+    <material name="lighthouse_beacon_mat" rgba="1.000 0.820 0.260 1.000" metallic="0.150" roughness="0.140" specular="0.900" emission="2.600"/>
+    <material name="lighthouse_glass_mat" rgba="0.860 0.950 0.990 0.280" metallic="0.050" roughness="0.060" specular="0.950"/>
+    <mesh name="lighthouse_masonry_vis" file="lighthouse_masonry_vis.obj" inertia="shell"/>
+    <mesh name="lighthouse_ironwork_vis" file="lighthouse_ironwork_vis.obj" inertia="shell"/>
+    <mesh name="lighthouse_beacon_vis" file="lighthouse_beacon_vis.obj" inertia="shell"/>
+    <mesh name="lighthouse_glass_vis" file="lighthouse_glass_vis.obj" inertia="shell"/>
+    <mesh name="lighthouse_plinth_col" file="lighthouse_plinth_col.obj" maxhullvert="64"/>
+    <mesh name="lighthouse_tower_col" file="lighthouse_tower_col.obj" maxhullvert="64"/>
+    <mesh name="lighthouse_cupola_col" file="lighthouse_cupola_col.obj" maxhullvert="64"/>
+  </asset>
+
+  <worldbody>
+    <body name="coastal_lighthouse" pos="0 0 0" quat="1 0 0 0">
+      <geom name="lighthouse_masonry_visual" class="visual" mesh="lighthouse_masonry_vis" material="lighthouse_masonry_mat"/>
+      <geom name="lighthouse_ironwork_visual" class="visual" mesh="lighthouse_ironwork_vis" material="lighthouse_ironwork_mat"/>
+      <geom name="lighthouse_beacon_visual" class="visual" mesh="lighthouse_beacon_vis" material="lighthouse_beacon_mat"/>
+      <geom name="lighthouse_glass_visual" class="visual" mesh="lighthouse_glass_vis" material="lighthouse_glass_mat"/>
+      <geom name="lighthouse_plinth_col" class="collision" type="mesh" mesh="lighthouse_plinth_col" mass="33506.4149" rgba="0.20 0.75 0.35 0.45"/>
+      <geom name="lighthouse_steps_col" class="collision" type="box" pos="1.8300 0.0000 0.4300" size="0.3500 0.5400 0.4300" mass="2353.4054" rgba="0.25 0.55 0.90 0.45"/>
+      <geom name="lighthouse_tower_col" class="collision" type="mesh" mesh="lighthouse_tower_col" mass="134614.8065" rgba="0.20 0.75 0.35 0.45"/>
+      <geom name="lighthouse_gallery_col" class="collision" type="cylinder" pos="0.0000 0.0000 8.9000" size="1.3600 0.5200" mass="5468.6173" rgba="0.95 0.55 0.15 0.45"/>
+      <geom name="lighthouse_cupola_col" class="collision" type="mesh" mesh="lighthouse_cupola_col" mass="4056.7559" rgba="0.25 0.55 0.90 0.45"/>
+    </body>
+  </worldbody>
+</mujoco>

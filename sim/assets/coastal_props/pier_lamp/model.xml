@@ -1,0 +1,46 @@
+<mujoco model="pier_lamp">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+
+  <default>
+    <default class="visual">
+      <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" mass="0"/>
+    </default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="1" condim="4" friction="0.750 0.0200 0.0050" solref="0.005 1" solimp="0.95 0.99 0.001" margin="0" rgba="0.20 0.75 0.35 0.45"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="lamp_iron_basecolor" type="2d" file="lamp_iron_basecolor.png" colorspace="sRGB"/>
+    <texture name="lamp_iron_roughness" type="2d" file="lamp_iron_roughness.png" colorspace="linear"/>
+    <texture name="lamp_iron_metallic" type="2d" file="lamp_iron_metallic.png" colorspace="linear"/>
+    <texture name="lamp_iron_normal" type="2d" file="lamp_iron_normal.png" colorspace="linear"/>
+    <material name="lamp_iron_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="lamp_iron_basecolor" role="rgb"/>
+      <layer texture="lamp_iron_roughness" role="roughness"/>
+      <layer texture="lamp_iron_metallic" role="metallic"/>
+      <layer texture="lamp_iron_normal" role="normal"/>
+    </material>
+    <material name="lamp_bulb_mat" rgba="1.000 0.840 0.360 1.000" metallic="0.000" roughness="0.120" specular="0.800" emission="2.800"/>
+    <material name="lamp_glass_mat" rgba="1.000 0.870 0.560 0.460" metallic="0.020" roughness="0.120" specular="0.900" emission="0.450"/>
+    <mesh name="lamp_iron_vis" file="lamp_iron_vis.obj" inertia="shell"/>
+    <mesh name="lamp_bulb_vis" file="lamp_bulb_vis.obj" inertia="shell"/>
+    <mesh name="lamp_glass_vis" file="lamp_glass_vis.obj" inertia="shell"/>
+    <mesh name="lamp_base_col" file="lamp_base_col.obj" maxhullvert="64"/>
+    <mesh name="lamp_arm_col" file="lamp_arm_col.obj" maxhullvert="64"/>
+    <mesh name="lamp_lantern_col" file="lamp_lantern_col.obj" maxhullvert="64"/>
+  </asset>
+
+  <worldbody>
+    <body name="pier_lamp" pos="0 0 0" quat="1 0 0 0">
+      <geom name="lamp_iron_visual" class="visual" mesh="lamp_iron_vis" material="lamp_iron_mat"/>
+      <geom name="lamp_bulb_visual" class="visual" mesh="lamp_bulb_vis" material="lamp_bulb_mat"/>
+      <geom name="lamp_glass_visual" class="visual" mesh="lamp_glass_vis" material="lamp_glass_mat"/>
+      <geom name="lamp_base_col" class="collision" type="mesh" mesh="lamp_base_col" mass="37.8843" rgba="0.20 0.75 0.35 0.45"/>
+      <geom name="lamp_post_col" class="collision" type="cylinder" pos="0.0000 0.0000 1.8400" size="0.0640 0.8800" mass="4.9812" rgba="0.25 0.55 0.90 0.45"/>
+      <geom name="lamp_crossbar_col" class="collision" type="cylinder" pos="0.0000 0.0000 2.4800" quat="0.70711 0.70711 0.00000 0.00000" size="0.0260 0.2700" mass="0.2102" rgba="0.25 0.55 0.90 0.45"/>
+      <geom name="lamp_arm_col" class="collision" type="mesh" mesh="lamp_arm_col" mass="2.7786" rgba="0.95 0.55 0.15 0.45"/>
+      <geom name="lamp_lantern_col" class="collision" type="mesh" mesh="lamp_lantern_col" mass="2.1457" rgba="0.90 0.80 0.15 0.45"/>
+    </body>
+  </worldbody>
+</mujoco>

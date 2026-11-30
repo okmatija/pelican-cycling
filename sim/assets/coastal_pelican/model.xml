@@ -1,0 +1,351 @@
+<mujoco model="coastal_pelican">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true" />
+  <default>
+    <default class="coastal_pelican">
+      <default class="visual">
+        <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" mass="0" />
+      </default>
+      <default class="collision">
+        <geom group="3" type="mesh" contype="1" conaffinity="1" condim="4" friction="0.75 0.02 0.005" solref="0.004 1" solimp="0.95 0.99 0.001" margin="0" rgba="0.20 0.75 0.35 0.48" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <texture name="pelican_plumage_basecolor" type="2d" file="pelican_plumage_basecolor.png" colorspace="sRGB" />
+    <texture name="pelican_plumage_roughness" type="2d" file="pelican_plumage_roughness.png" colorspace="linear" />
+    <texture name="pelican_plumage_normal" type="2d" file="pelican_plumage_normal.png" colorspace="linear" />
+    <material name="pelican_plumage" rgba="1 1 1 1" metallic="0.0" roughness="1.0">
+      <layer texture="pelican_plumage_basecolor" role="rgb" />
+      <layer texture="pelican_plumage_roughness" role="roughness" />
+      <layer texture="pelican_plumage_normal" role="normal" />
+    </material>
+    <texture name="pelican_primaries_basecolor" type="2d" file="pelican_primaries_basecolor.png" colorspace="sRGB" />
+    <texture name="pelican_primaries_roughness" type="2d" file="pelican_primaries_roughness.png" colorspace="linear" />
+    <texture name="pelican_primaries_normal" type="2d" file="pelican_primaries_normal.png" colorspace="linear" />
+    <material name="pelican_primaries" rgba="1 1 1 1" metallic="0.0" roughness="1.0">
+      <layer texture="pelican_primaries_basecolor" role="rgb" />
+      <layer texture="pelican_primaries_roughness" role="roughness" />
+      <layer texture="pelican_primaries_normal" role="normal" />
+    </material>
+    <texture name="pelican_bill_basecolor" type="2d" file="pelican_bill_basecolor.png" colorspace="sRGB" />
+    <texture name="pelican_bill_roughness" type="2d" file="pelican_bill_roughness.png" colorspace="linear" />
+    <texture name="pelican_bill_normal" type="2d" file="pelican_bill_normal.png" colorspace="linear" />
+    <material name="pelican_bill" rgba="1 1 1 1" metallic="0.0" roughness="1.0">
+      <layer texture="pelican_bill_basecolor" role="rgb" />
+      <layer texture="pelican_bill_roughness" role="roughness" />
+      <layer texture="pelican_bill_normal" role="normal" />
+    </material>
+    <texture name="pelican_pouch_basecolor" type="2d" file="pelican_pouch_basecolor.png" colorspace="sRGB" />
+    <texture name="pelican_pouch_roughness" type="2d" file="pelican_pouch_roughness.png" colorspace="linear" />
+    <texture name="pelican_pouch_normal" type="2d" file="pelican_pouch_normal.png" colorspace="linear" />
+    <material name="pelican_pouch" rgba="1 1 1 1" metallic="0.0" roughness="1.0">
+      <layer texture="pelican_pouch_basecolor" role="rgb" />
+      <layer texture="pelican_pouch_roughness" role="roughness" />
+      <layer texture="pelican_pouch_normal" role="normal" />
+    </material>
+    <texture name="pelican_legs_feet_basecolor" type="2d" file="pelican_legs_feet_basecolor.png" colorspace="sRGB" />
+    <texture name="pelican_legs_feet_roughness" type="2d" file="pelican_legs_feet_roughness.png" colorspace="linear" />
+    <texture name="pelican_legs_feet_normal" type="2d" file="pelican_legs_feet_normal.png" colorspace="linear" />
+    <material name="pelican_legs_feet" rgba="1 1 1 1" metallic="0.0" roughness="1.0">
+      <layer texture="pelican_legs_feet_basecolor" role="rgb" />
+      <layer texture="pelican_legs_feet_roughness" role="roughness" />
+      <layer texture="pelican_legs_feet_normal" role="normal" />
+    </material>
+    <texture name="pelican_orbital_basecolor" type="2d" file="pelican_orbital_basecolor.png" colorspace="sRGB" />
+    <texture name="pelican_orbital_roughness" type="2d" file="pelican_orbital_roughness.png" colorspace="linear" />
+    <texture name="pelican_orbital_normal" type="2d" file="pelican_orbital_normal.png" colorspace="linear" />
+    <material name="pelican_orbital" rgba="1 1 1 1" metallic="0.0" roughness="1.0">
+      <layer texture="pelican_orbital_basecolor" role="rgb" />
+      <layer texture="pelican_orbital_roughness" role="roughness" />
+      <layer texture="pelican_orbital_normal" role="normal" />
+    </material>
+    <texture name="pelican_eyes_basecolor" type="2d" file="pelican_eyes_basecolor.png" colorspace="sRGB" />
+    <texture name="pelican_eyes_roughness" type="2d" file="pelican_eyes_roughness.png" colorspace="linear" />
+    <texture name="pelican_eyes_normal" type="2d" file="pelican_eyes_normal.png" colorspace="linear" />
+    <material name="pelican_eyes" rgba="1 1 1 1" metallic="0.0" roughness="1.0">
+      <layer texture="pelican_eyes_basecolor" role="rgb" />
+      <layer texture="pelican_eyes_roughness" role="roughness" />
+      <layer texture="pelican_eyes_normal" role="normal" />
+    </material>
+    <mesh name="pelican_torso_vis" file="pelican_torso_vis.obj" inertia="shell" />
+    <mesh name="pelican_tail_vis" file="pelican_tail_vis.obj" inertia="shell" />
+    <mesh name="pelican_neck_lower_vis" file="pelican_neck_lower_vis.obj" inertia="shell" />
+    <mesh name="pelican_neck_upper_vis" file="pelican_neck_upper_vis.obj" inertia="shell" />
+    <mesh name="pelican_head_plumage_vis" file="pelican_head_plumage_vis.obj" inertia="shell" />
+    <mesh name="pelican_head_bill_vis" file="pelican_head_bill_vis.obj" inertia="shell" />
+    <mesh name="pelican_head_orbital_vis" file="pelican_head_orbital_vis.obj" inertia="shell" />
+    <mesh name="pelican_head_eyes_vis" file="pelican_head_eyes_vis.obj" inertia="shell" />
+    <mesh name="pelican_jaw_rim_vis" file="pelican_jaw_rim_vis.obj" inertia="shell" />
+    <mesh name="pelican_jaw_pouch_vis" file="pelican_jaw_pouch_vis.obj" inertia="shell" />
+    <mesh name="left_thigh_plumage_vis" file="left_thigh_plumage_vis.obj" inertia="shell" />
+    <mesh name="left_tibiotarsus_vis" file="left_tibiotarsus_vis.obj" inertia="shell" />
+    <mesh name="left_lower_leg_vis" file="left_lower_leg_vis.obj" inertia="shell" />
+    <mesh name="left_foot_vis" file="left_foot_vis.obj" inertia="shell" />
+    <mesh name="right_thigh_plumage_vis" file="right_thigh_plumage_vis.obj" inertia="shell" />
+    <mesh name="right_tibiotarsus_vis" file="right_tibiotarsus_vis.obj" inertia="shell" />
+    <mesh name="right_lower_leg_vis" file="right_lower_leg_vis.obj" inertia="shell" />
+    <mesh name="right_foot_vis" file="right_foot_vis.obj" inertia="shell" />
+    <mesh name="left_upper_wing_vis" file="left_upper_wing_vis.obj" inertia="shell" />
+    <mesh name="left_fore_wing_plumage_vis" file="left_fore_wing_plumage_vis.obj" inertia="shell" />
+    <mesh name="left_fore_wing_primaries_vis" file="left_fore_wing_primaries_vis.obj" inertia="shell" />
+    <mesh name="right_upper_wing_vis" file="right_upper_wing_vis.obj" inertia="shell" />
+    <mesh name="right_fore_wing_plumage_vis" file="right_fore_wing_plumage_vis.obj" inertia="shell" />
+    <mesh name="right_fore_wing_primaries_vis" file="right_fore_wing_primaries_vis.obj" inertia="shell" />
+    <mesh name="pelican_torso_lower_col" file="pelican_torso_lower_col.obj" maxhullvert="64" />
+    <mesh name="pelican_torso_mid_col" file="pelican_torso_mid_col.obj" maxhullvert="64" />
+    <mesh name="pelican_torso_upper_col" file="pelican_torso_upper_col.obj" maxhullvert="64" />
+    <mesh name="pelican_tail_col" file="pelican_tail_col.obj" maxhullvert="64" />
+    <mesh name="pelican_neck_lower_a_col" file="pelican_neck_lower_a_col.obj" maxhullvert="64" />
+    <mesh name="pelican_neck_lower_b_col" file="pelican_neck_lower_b_col.obj" maxhullvert="64" />
+    <mesh name="pelican_neck_upper_a_col" file="pelican_neck_upper_a_col.obj" maxhullvert="64" />
+    <mesh name="pelican_neck_upper_b_col" file="pelican_neck_upper_b_col.obj" maxhullvert="64" />
+    <mesh name="pelican_head_cranium_col" file="pelican_head_cranium_col.obj" maxhullvert="64" />
+    <mesh name="pelican_head_bill_col" file="pelican_head_bill_col.obj" maxhullvert="64" />
+    <mesh name="pelican_jaw_col" file="pelican_jaw_col.obj" maxhullvert="64" />
+    <mesh name="left_thigh_col" file="left_thigh_col.obj" maxhullvert="64" />
+    <mesh name="left_tibiotarsus_col" file="left_tibiotarsus_col.obj" maxhullvert="64" />
+    <mesh name="left_lower_leg_col" file="left_lower_leg_col.obj" maxhullvert="64" />
+    <mesh name="left_foot_col" file="left_foot_col.obj" maxhullvert="64" />
+    <mesh name="right_thigh_col" file="right_thigh_col.obj" maxhullvert="64" />
+    <mesh name="right_tibiotarsus_col" file="right_tibiotarsus_col.obj" maxhullvert="64" />
+    <mesh name="right_lower_leg_col" file="right_lower_leg_col.obj" maxhullvert="64" />
+    <mesh name="right_foot_col" file="right_foot_col.obj" maxhullvert="64" />
+    <mesh name="left_upper_wing_col" file="left_upper_wing_col.obj" maxhullvert="64" />
+    <mesh name="left_fore_wing_arm_col" file="left_fore_wing_arm_col.obj" maxhullvert="64" />
+    <mesh name="left_fore_wing_primaries_col" file="left_fore_wing_primaries_col.obj" maxhullvert="64" />
+    <mesh name="right_upper_wing_col" file="right_upper_wing_col.obj" maxhullvert="64" />
+    <mesh name="right_fore_wing_arm_col" file="right_fore_wing_arm_col.obj" maxhullvert="64" />
+    <mesh name="right_fore_wing_primaries_col" file="right_fore_wing_primaries_col.obj" maxhullvert="64" />
+  </asset>
+  <worldbody>
+    <body name="pelican_torso" pos="0.00000 0.00000 0.00000" quat="1 0 0 0" childclass="coastal_pelican">
+      <geom name="pelican_torso_vis" class="visual" mesh="pelican_torso_vis" material="pelican_plumage" />
+      <geom name="pelican_torso_lower_col" class="collision" mesh="pelican_torso_lower_col" mass="1.54616" rgba="0.20000 0.75000 0.35000 0.48000" />
+      <geom name="pelican_torso_mid_col" class="collision" mesh="pelican_torso_mid_col" mass="1.88888" rgba="0.20000 0.75000 0.35000 0.48000" />
+      <geom name="pelican_torso_upper_col" class="collision" mesh="pelican_torso_upper_col" mass="0.61496" rgba="0.20000 0.75000 0.35000 0.48000" />
+      <body name="pelican_tail" pos="-0.22500 0.00000 0.04500">
+        <joint name="tail_pitch" type="hinge" axis="0.00000 1.00000 0.00000" range="-0.3500 0.3500" damping="0.0800" armature="0.0040" />
+        <geom name="pelican_tail_vis" class="visual" mesh="pelican_tail_vis" material="pelican_plumage" />
+        <geom name="pelican_tail_col" class="collision" mesh="pelican_tail_col" mass="0.25000" rgba="0.25000 0.55000 0.90000 0.48000" />
+      </body>
+      <body name="pelican_neck_lower" pos="0.12500 0.00000 0.38500">
+        <joint name="neck_lower_pitch" type="hinge" axis="0.00000 1.00000 0.00000" range="-0.4500 0.4500" damping="0.1800" armature="0.0080" />
+        <joint name="neck_lower_yaw" type="hinge" axis="0.00000 0.00000 1.00000" range="-0.6000 0.6000" damping="0.1800" armature="0.0080" />
+        <geom name="pelican_neck_lower_vis" class="visual" mesh="pelican_neck_lower_vis" material="pelican_plumage" />
+        <geom name="pelican_neck_lower_a_col" class="collision" mesh="pelican_neck_lower_a_col" mass="0.24057" rgba="0.20000 0.75000 0.35000 0.48000" />
+        <geom name="pelican_neck_lower_b_col" class="collision" mesh="pelican_neck_lower_b_col" mass="0.10943" rgba="0.20000 0.75000 0.35000 0.48000" />
+        <body name="pelican_neck_upper" pos="-0.01500 0.00000 0.20500">
+          <joint name="neck_upper_pitch" type="hinge" axis="0.00000 1.00000 0.00000" range="-0.5500 0.5500" damping="0.1400" armature="0.0060" />
+          <geom name="pelican_neck_upper_vis" class="visual" mesh="pelican_neck_upper_vis" material="pelican_plumage" />
+          <geom name="pelican_neck_upper_a_col" class="collision" mesh="pelican_neck_upper_a_col" mass="0.12830" rgba="0.20000 0.75000 0.35000 0.48000" />
+          <geom name="pelican_neck_upper_b_col" class="collision" mesh="pelican_neck_upper_b_col" mass="0.12170" rgba="0.20000 0.75000 0.35000 0.48000" />
+          <body name="pelican_head" pos="0.07500 0.00000 0.17500">
+            <joint name="head_yaw" type="hinge" axis="0.00000 0.00000 1.00000" range="-0.7500 0.7500" damping="0.1200" armature="0.0050" />
+            <joint name="head_pitch" type="hinge" axis="0.00000 1.00000 0.00000" range="-0.5000 0.5000" damping="0.1200" armature="0.0050" />
+            <geom name="pelican_head_plumage_vis" class="visual" mesh="pelican_head_plumage_vis" material="pelican_plumage" />
+            <geom name="pelican_head_bill_vis" class="visual" mesh="pelican_head_bill_vis" material="pelican_bill" />
+            <geom name="pelican_head_orbital_vis" class="visual" mesh="pelican_head_orbital_vis" material="pelican_orbital" />
+            <geom name="pelican_head_eyes_vis" class="visual" mesh="pelican_head_eyes_vis" material="pelican_eyes" />
+            <geom name="pelican_head_cranium_col" class="collision" mesh="pelican_head_cranium_col" mass="0.34110" rgba="0.95000 0.55000 0.15000 0.48000" />
+            <geom name="pelican_head_bill_col" class="collision" mesh="pelican_head_bill_col" mass="0.10890" rgba="0.95000 0.55000 0.15000 0.48000" />
+            <site name="bill_tip_site" group="4" type="sphere" pos="0.41500 0.00000 -0.02500" size="0.01200" rgba="0.95000 0.25000 0.25000 0.40000" />
+            <body name="pelican_jaw" pos="0.05500 0.00000 -0.02800">
+              <joint name="jaw_pitch" type="hinge" axis="0.00000 1.00000 0.00000" range="-0.0500 0.4500" damping="0.0800" armature="0.0030" />
+              <geom name="pelican_jaw_rim_vis" class="visual" mesh="pelican_jaw_rim_vis" material="pelican_bill" />
+              <geom name="pelican_jaw_pouch_vis" class="visual" mesh="pelican_jaw_pouch_vis" material="pelican_pouch" />
+              <geom name="pelican_jaw_col" class="collision" mesh="pelican_jaw_col" mass="0.25000" rgba="0.95000 0.55000 0.15000 0.48000" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="left_upper_leg" pos="0.04000 0.13200 0.01500">
+        <joint name="left_hip_pitch" type="hinge" axis="0.00000 1.00000 0.00000" range="-1.8000 1.2000" damping="0.1200" armature="0.0080" />
+        <geom name="left_thigh_plumage_vis" class="visual" mesh="left_thigh_plumage_vis" material="pelican_plumage" />
+        <geom name="left_tibiotarsus_vis" class="visual" mesh="left_tibiotarsus_vis" material="pelican_legs_feet" />
+        <geom name="left_thigh_col" class="collision" mesh="left_thigh_col" mass="0.23271" rgba="0.25000 0.55000 0.90000 0.48000" />
+        <geom name="left_tibiotarsus_col" class="collision" mesh="left_tibiotarsus_col" mass="0.02729" rgba="0.25000 0.55000 0.90000 0.48000" />
+        <body name="left_lower_leg" pos="0.00000 0.00000 -0.38000">
+          <joint name="left_knee_pitch" type="hinge" axis="0.00000 1.00000 0.00000" range="-0.1000 2.4000" damping="0.1000" armature="0.0060" />
+          <geom name="left_lower_leg_vis" class="visual" mesh="left_lower_leg_vis" material="pelican_legs_feet" />
+          <geom name="left_lower_leg_col" class="collision" mesh="left_lower_leg_col" mass="0.16000" rgba="0.25000 0.55000 0.90000 0.48000" />
+          <body name="left_foot" pos="0.00000 0.00000 -0.38500">
+            <joint name="left_ankle_pitch" type="hinge" axis="0.00000 1.00000 0.00000" range="-1.4000 1.4000" damping="0.0600" armature="0.0030" />
+            <geom name="left_foot_vis" class="visual" mesh="left_foot_vis" material="pelican_legs_feet" />
+            <geom name="left_foot_col" class="collision" mesh="left_foot_col" mass="0.10000" rgba="0.90000 0.80000 0.15000 0.52000" />
+            <site name="left_foot_sole_site" group="4" type="box" pos="0.02500 0.00000 -0.02400" size="0.04500 0.03600 0.00600" rgba="0.15000 0.80000 0.85000 0.35000" />
+          </body>
+        </body>
+      </body>
+      <body name="right_upper_leg" pos="0.04000 -0.13200 0.01500">
+        <joint name="right_hip_pitch" type="hinge" axis="0.00000 1.00000 0.00000" range="-1.8000 1.2000" damping="0.1200" armature="0.0080" />
+        <geom name="right_thigh_plumage_vis" class="visual" mesh="right_thigh_plumage_vis" material="pelican_plumage" />
+        <geom name="right_tibiotarsus_vis" class="visual" mesh="right_tibiotarsus_vis" material="pelican_legs_feet" />
+        <geom name="right_thigh_col" class="collision" mesh="right_thigh_col" mass="0.23274" rgba="0.25000 0.55000 0.90000 0.48000" />
+        <geom name="right_tibiotarsus_col" class="collision" mesh="right_tibiotarsus_col" mass="0.02726" rgba="0.25000 0.55000 0.90000 0.48000" />
+        <body name="right_lower_leg" pos="0.00000 0.00000 -0.38000">
+          <joint name="right_knee_pitch" type="hinge" axis="0.00000 1.00000 0.00000" range="-0.1000 2.4000" damping="0.1000" armature="0.0060" />
+          <geom name="right_lower_leg_vis" class="visual" mesh="right_lower_leg_vis" material="pelican_legs_feet" />
+          <geom name="right_lower_leg_col" class="collision" mesh="right_lower_leg_col" mass="0.16000" rgba="0.25000 0.55000 0.90000 0.48000" />
+          <body name="right_foot" pos="0.00000 0.00000 -0.38500">
+            <joint name="right_ankle_pitch" type="hinge" axis="0.00000 1.00000 0.00000" range="-1.4000 1.4000" damping="0.0600" armature="0.0030" />
+            <geom name="right_foot_vis" class="visual" mesh="right_foot_vis" material="pelican_legs_feet" />
+            <geom name="right_foot_col" class="collision" mesh="right_foot_col" mass="0.10000" rgba="0.90000 0.80000 0.15000 0.52000" />
+            <site name="right_foot_sole_site" group="4" type="box" pos="0.02500 0.00000 -0.02400" size="0.04500 0.03600 0.00600" rgba="0.15000 0.80000 0.85000 0.35000" />
+          </body>
+        </body>
+      </body>
+      <body name="left_upper_wing" pos="0.08500 0.16500 0.29500">
+        <joint name="left_wing_yaw" type="hinge" axis="0.00000 0.00000 1.00000" range="-1.6000 1.6000" damping="0.1200" armature="0.0060" />
+        <joint name="left_wing_roll" type="hinge" axis="1.00000 0.00000 0.00000" range="-1.6000 1.6000" damping="0.1200" armature="0.0060" />
+        <joint name="left_wing_pitch" type="hinge" axis="0.00000 1.00000 0.00000" range="-1.6000 1.6000" damping="0.1200" armature="0.0060" />
+        <geom name="left_upper_wing_vis" class="visual" mesh="left_upper_wing_vis" material="pelican_plumage" />
+        <geom name="left_upper_wing_col" class="collision" mesh="left_upper_wing_col" mass="0.32000" rgba="0.25000 0.55000 0.90000 0.48000" />
+        <body name="left_fore_wing" pos="0.29000 0.00000 0.00000">
+          <joint name="left_wing_elbow" type="hinge" axis="0.00000 0.00000 1.00000" range="-2.3000 2.3000" damping="0.1000" armature="0.0050" />
+          <geom name="left_fore_wing_plumage_vis" class="visual" mesh="left_fore_wing_plumage_vis" material="pelican_plumage" />
+          <geom name="left_fore_wing_primaries_vis" class="visual" mesh="left_fore_wing_primaries_vis" material="pelican_primaries" />
+          <geom name="left_fore_wing_arm_col" class="collision" mesh="left_fore_wing_arm_col" mass="0.18817" rgba="0.25000 0.55000 0.90000 0.48000" />
+          <geom name="left_fore_wing_primaries_col" class="collision" mesh="left_fore_wing_primaries_col" mass="0.07183" rgba="0.25000 0.55000 0.90000 0.48000" />
+          <site name="left_wing_grip_site" group="4" type="sphere" pos="0.28500 0.00000 0.00000" size="0.01600" rgba="0.95000 0.25000 0.25000 0.40000" />
+        </body>
+      </body>
+      <body name="right_upper_wing" pos="0.08500 -0.16500 0.29500">
+        <joint name="right_wing_yaw" type="hinge" axis="0.00000 0.00000 1.00000" range="-1.6000 1.6000" damping="0.1200" armature="0.0060" />
+        <joint name="right_wing_roll" type="hinge" axis="1.00000 0.00000 0.00000" range="-1.6000 1.6000" damping="0.1200" armature="0.0060" />
+        <joint name="right_wing_pitch" type="hinge" axis="0.00000 1.00000 0.00000" range="-1.6000 1.6000" damping="0.1200" armature="0.0060" />
+        <geom name="right_upper_wing_vis" class="visual" mesh="right_upper_wing_vis" material="pelican_plumage" />
+        <geom name="right_upper_wing_col" class="collision" mesh="right_upper_wing_col" mass="0.32000" rgba="0.25000 0.55000 0.90000 0.48000" />
+        <body name="right_fore_wing" pos="0.29000 0.00000 0.00000">
+          <joint name="right_wing_elbow" type="hinge" axis="0.00000 0.00000 1.00000" range="-2.3000 2.3000" damping="0.1000" armature="0.0050" />
+          <geom name="right_fore_wing_plumage_vis" class="visual" mesh="right_fore_wing_plumage_vis" material="pelican_plumage" />
+          <geom name="right_fore_wing_primaries_vis" class="visual" mesh="right_fore_wing_primaries_vis" material="pelican_primaries" />
+          <geom name="right_fore_wing_arm_col" class="collision" mesh="right_fore_wing_arm_col" mass="0.18817" rgba="0.25000 0.55000 0.90000 0.48000" />
+          <geom name="right_fore_wing_primaries_col" class="collision" mesh="right_fore_wing_primaries_col" mass="0.07183" rgba="0.25000 0.55000 0.90000 0.48000" />
+          <site name="right_wing_grip_site" group="4" type="sphere" pos="0.28500 0.00000 0.00000" size="0.01600" rgba="0.95000 0.25000 0.25000 0.40000" />
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude name="excl_pelican_torso__pelican_tail" body1="pelican_torso" body2="pelican_tail" />
+    <exclude name="excl_pelican_torso__pelican_neck_lower" body1="pelican_torso" body2="pelican_neck_lower" />
+    <exclude name="excl_pelican_torso__pelican_neck_upper" body1="pelican_torso" body2="pelican_neck_upper" />
+    <exclude name="excl_pelican_torso__pelican_head" body1="pelican_torso" body2="pelican_head" />
+    <exclude name="excl_pelican_torso__pelican_jaw" body1="pelican_torso" body2="pelican_jaw" />
+    <exclude name="excl_pelican_torso__left_upper_leg" body1="pelican_torso" body2="left_upper_leg" />
+    <exclude name="excl_pelican_torso__left_lower_leg" body1="pelican_torso" body2="left_lower_leg" />
+    <exclude name="excl_pelican_torso__left_foot" body1="pelican_torso" body2="left_foot" />
+    <exclude name="excl_pelican_torso__right_upper_leg" body1="pelican_torso" body2="right_upper_leg" />
+    <exclude name="excl_pelican_torso__right_lower_leg" body1="pelican_torso" body2="right_lower_leg" />
+    <exclude name="excl_pelican_torso__right_foot" body1="pelican_torso" body2="right_foot" />
+    <exclude name="excl_pelican_torso__left_upper_wing" body1="pelican_torso" body2="left_upper_wing" />
+    <exclude name="excl_pelican_torso__left_fore_wing" body1="pelican_torso" body2="left_fore_wing" />
+    <exclude name="excl_pelican_torso__right_upper_wing" body1="pelican_torso" body2="right_upper_wing" />
+    <exclude name="excl_pelican_torso__right_fore_wing" body1="pelican_torso" body2="right_fore_wing" />
+    <exclude name="excl_pelican_tail__pelican_neck_lower" body1="pelican_tail" body2="pelican_neck_lower" />
+    <exclude name="excl_pelican_tail__pelican_neck_upper" body1="pelican_tail" body2="pelican_neck_upper" />
+    <exclude name="excl_pelican_tail__pelican_head" body1="pelican_tail" body2="pelican_head" />
+    <exclude name="excl_pelican_tail__pelican_jaw" body1="pelican_tail" body2="pelican_jaw" />
+    <exclude name="excl_pelican_tail__left_upper_leg" body1="pelican_tail" body2="left_upper_leg" />
+    <exclude name="excl_pelican_tail__left_lower_leg" body1="pelican_tail" body2="left_lower_leg" />
+    <exclude name="excl_pelican_tail__left_foot" body1="pelican_tail" body2="left_foot" />
+    <exclude name="excl_pelican_tail__right_upper_leg" body1="pelican_tail" body2="right_upper_leg" />
+    <exclude name="excl_pelican_tail__right_lower_leg" body1="pelican_tail" body2="right_lower_leg" />
+    <exclude name="excl_pelican_tail__right_foot" body1="pelican_tail" body2="right_foot" />
+    <exclude name="excl_pelican_tail__left_upper_wing" body1="pelican_tail" body2="left_upper_wing" />
+    <exclude name="excl_pelican_tail__left_fore_wing" body1="pelican_tail" body2="left_fore_wing" />
+    <exclude name="excl_pelican_tail__right_upper_wing" body1="pelican_tail" body2="right_upper_wing" />
+    <exclude name="excl_pelican_tail__right_fore_wing" body1="pelican_tail" body2="right_fore_wing" />
+    <exclude name="excl_pelican_neck_lower__pelican_neck_upper" body1="pelican_neck_lower" body2="pelican_neck_upper" />
+    <exclude name="excl_pelican_neck_lower__pelican_head" body1="pelican_neck_lower" body2="pelican_head" />
+    <exclude name="excl_pelican_neck_lower__pelican_jaw" body1="pelican_neck_lower" body2="pelican_jaw" />
+    <exclude name="excl_pelican_neck_lower__left_upper_leg" body1="pelican_neck_lower" body2="left_upper_leg" />
+    <exclude name="excl_pelican_neck_lower__left_lower_leg" body1="pelican_neck_lower" body2="left_lower_leg" />
+    <exclude name="excl_pelican_neck_lower__left_foot" body1="pelican_neck_lower" body2="left_foot" />
+    <exclude name="excl_pelican_neck_lower__right_upper_leg" body1="pelican_neck_lower" body2="right_upper_leg" />
+    <exclude name="excl_pelican_neck_lower__right_lower_leg" body1="pelican_neck_lower" body2="right_lower_leg" />
+    <exclude name="excl_pelican_neck_lower__right_foot" body1="pelican_neck_lower" body2="right_foot" />
+    <exclude name="excl_pelican_neck_lower__left_upper_wing" body1="pelican_neck_lower" body2="left_upper_wing" />
+    <exclude name="excl_pelican_neck_lower__left_fore_wing" body1="pelican_neck_lower" body2="left_fore_wing" />
+    <exclude name="excl_pelican_neck_lower__right_upper_wing" body1="pelican_neck_lower" body2="right_upper_wing" />
+    <exclude name="excl_pelican_neck_lower__right_fore_wing" body1="pelican_neck_lower" body2="right_fore_wing" />
+    <exclude name="excl_pelican_neck_upper__pelican_head" body1="pelican_neck_upper" body2="pelican_head" />
+    <exclude name="excl_pelican_neck_upper__pelican_jaw" body1="pelican_neck_upper" body2="pelican_jaw" />
+    <exclude name="excl_pelican_neck_upper__left_upper_leg" body1="pelican_neck_upper" body2="left_upper_leg" />
+    <exclude name="excl_pelican_neck_upper__left_lower_leg" body1="pelican_neck_upper" body2="left_lower_leg" />
+    <exclude name="excl_pelican_neck_upper__left_foot" body1="pelican_neck_upper" body2="left_foot" />
+    <exclude name="excl_pelican_neck_upper__right_upper_leg" body1="pelican_neck_upper" body2="right_upper_leg" />
+    <exclude name="excl_pelican_neck_upper__right_lower_leg" body1="pelican_neck_upper" body2="right_lower_leg" />
+    <exclude name="excl_pelican_neck_upper__right_foot" body1="pelican_neck_upper" body2="right_foot" />
+    <exclude name="excl_pelican_neck_upper__left_upper_wing" body1="pelican_neck_upper" body2="left_upper_wing" />
+    <exclude name="excl_pelican_neck_upper__left_fore_wing" body1="pelican_neck_upper" body2="left_fore_wing" />
+    <exclude name="excl_pelican_neck_upper__right_upper_wing" body1="pelican_neck_upper" body2="right_upper_wing" />
+    <exclude name="excl_pelican_neck_upper__right_fore_wing" body1="pelican_neck_upper" body2="right_fore_wing" />
+    <exclude name="excl_pelican_head__pelican_jaw" body1="pelican_head" body2="pelican_jaw" />
+    <exclude name="excl_pelican_head__left_upper_leg" body1="pelican_head" body2="left_upper_leg" />
+    <exclude name="excl_pelican_head__left_lower_leg" body1="pelican_head" body2="left_lower_leg" />
+    <exclude name="excl_pelican_head__left_foot" body1="pelican_head" body2="left_foot" />
+    <exclude name="excl_pelican_head__right_upper_leg" body1="pelican_head" body2="right_upper_leg" />
+    <exclude name="excl_pelican_head__right_lower_leg" body1="pelican_head" body2="right_lower_leg" />
+    <exclude name="excl_pelican_head__right_foot" body1="pelican_head" body2="right_foot" />
+    <exclude name="excl_pelican_head__left_upper_wing" body1="pelican_head" body2="left_upper_wing" />
+    <exclude name="excl_pelican_head__left_fore_wing" body1="pelican_head" body2="left_fore_wing" />
+    <exclude name="excl_pelican_head__right_upper_wing" body1="pelican_head" body2="right_upper_wing" />
+    <exclude name="excl_pelican_head__right_fore_wing" body1="pelican_head" body2="right_fore_wing" />
+    <exclude name="excl_pelican_jaw__left_upper_leg" body1="pelican_jaw" body2="left_upper_leg" />
+    <exclude name="excl_pelican_jaw__left_lower_leg" body1="pelican_jaw" body2="left_lower_leg" />
+    <exclude name="excl_pelican_jaw__left_foot" body1="pelican_jaw" body2="left_foot" />
+    <exclude name="excl_pelican_jaw__right_upper_leg" body1="pelican_jaw" body2="right_upper_leg" />
+    <exclude name="excl_pelican_jaw__right_lower_leg" body1="pelican_jaw" body2="right_lower_leg" />
+    <exclude name="excl_pelican_jaw__right_foot" body1="pelican_jaw" body2="right_foot" />
+    <exclude name="excl_pelican_jaw__left_upper_wing" body1="pelican_jaw" body2="left_upper_wing" />
+    <exclude name="excl_pelican_jaw__left_fore_wing" body1="pelican_jaw" body2="left_fore_wing" />
+    <exclude name="excl_pelican_jaw__right_upper_wing" body1="pelican_jaw" body2="right_upper_wing" />
+    <exclude name="excl_pelican_jaw__right_fore_wing" body1="pelican_jaw" body2="right_fore_wing" />
+    <exclude name="excl_left_upper_leg__left_lower_leg" body1="left_upper_leg" body2="left_lower_leg" />
+    <exclude name="excl_left_upper_leg__left_foot" body1="left_upper_leg" body2="left_foot" />
+    <exclude name="excl_left_upper_leg__right_upper_leg" body1="left_upper_leg" body2="right_upper_leg" />
+    <exclude name="excl_left_upper_leg__right_lower_leg" body1="left_upper_leg" body2="right_lower_leg" />
+    <exclude name="excl_left_upper_leg__right_foot" body1="left_upper_leg" body2="right_foot" />
+    <exclude name="excl_left_upper_leg__left_upper_wing" body1="left_upper_leg" body2="left_upper_wing" />
+    <exclude name="excl_left_upper_leg__left_fore_wing" body1="left_upper_leg" body2="left_fore_wing" />
+    <exclude name="excl_left_upper_leg__right_upper_wing" body1="left_upper_leg" body2="right_upper_wing" />
+    <exclude name="excl_left_upper_leg__right_fore_wing" body1="left_upper_leg" body2="right_fore_wing" />
+    <exclude name="excl_left_lower_leg__left_foot" body1="left_lower_leg" body2="left_foot" />
+    <exclude name="excl_left_lower_leg__right_upper_leg" body1="left_lower_leg" body2="right_upper_leg" />
+    <exclude name="excl_left_lower_leg__right_lower_leg" body1="left_lower_leg" body2="right_lower_leg" />
+    <exclude name="excl_left_lower_leg__right_foot" body1="left_lower_leg" body2="right_foot" />
+    <exclude name="excl_left_lower_leg__left_upper_wing" body1="left_lower_leg" body2="left_upper_wing" />
+    <exclude name="excl_left_lower_leg__left_fore_wing" body1="left_lower_leg" body2="left_fore_wing" />
+    <exclude name="excl_left_lower_leg__right_upper_wing" body1="left_lower_leg" body2="right_upper_wing" />
+    <exclude name="excl_left_lower_leg__right_fore_wing" body1="left_lower_leg" body2="right_fore_wing" />
+    <exclude name="excl_left_foot__right_upper_leg" body1="left_foot" body2="right_upper_leg" />
+    <exclude name="excl_left_foot__right_lower_leg" body1="left_foot" body2="right_lower_leg" />
+    <exclude name="excl_left_foot__right_foot" body1="left_foot" body2="right_foot" />
+    <exclude name="excl_left_foot__left_upper_wing" body1="left_foot" body2="left_upper_wing" />
+    <exclude name="excl_left_foot__left_fore_wing" body1="left_foot" body2="left_fore_wing" />
+    <exclude name="excl_left_foot__right_upper_wing" body1="left_foot" body2="right_upper_wing" />
+    <exclude name="excl_left_foot__right_fore_wing" body1="left_foot" body2="right_fore_wing" />
+    <exclude name="excl_right_upper_leg__right_lower_leg" body1="right_upper_leg" body2="right_lower_leg" />
+    <exclude name="excl_right_upper_leg__right_foot" body1="right_upper_leg" body2="right_foot" />
+    <exclude name="excl_right_upper_leg__left_upper_wing" body1="right_upper_leg" body2="left_upper_wing" />
+    <exclude name="excl_right_upper_leg__left_fore_wing" body1="right_upper_leg" body2="left_fore_wing" />
+    <exclude name="excl_right_upper_leg__right_upper_wing" body1="right_upper_leg" body2="right_upper_wing" />
+    <exclude name="excl_right_upper_leg__right_fore_wing" body1="right_upper_leg" body2="right_fore_wing" />
+    <exclude name="excl_right_lower_leg__right_foot" body1="right_lower_leg" body2="right_foot" />
+    <exclude name="excl_right_lower_leg__left_upper_wing" body1="right_lower_leg" body2="left_upper_wing" />
+    <exclude name="excl_right_lower_leg__left_fore_wing" body1="right_lower_leg" body2="left_fore_wing" />
+    <exclude name="excl_right_lower_leg__right_upper_wing" body1="right_lower_leg" body2="right_upper_wing" />
+    <exclude name="excl_right_lower_leg__right_fore_wing" body1="right_lower_leg" body2="right_fore_wing" />
+    <exclude name="excl_right_foot__left_upper_wing" body1="right_foot" body2="left_upper_wing" />
+    <exclude name="excl_right_foot__left_fore_wing" body1="right_foot" body2="left_fore_wing" />
+    <exclude name="excl_right_foot__right_upper_wing" body1="right_foot" body2="right_upper_wing" />
+    <exclude name="excl_right_foot__right_fore_wing" body1="right_foot" body2="right_fore_wing" />
+    <exclude name="excl_left_upper_wing__left_fore_wing" body1="left_upper_wing" body2="left_fore_wing" />
+    <exclude name="excl_left_upper_wing__right_upper_wing" body1="left_upper_wing" body2="right_upper_wing" />
+    <exclude name="excl_left_upper_wing__right_fore_wing" body1="left_upper_wing" body2="right_fore_wing" />
+    <exclude name="excl_left_fore_wing__right_upper_wing" body1="left_fore_wing" body2="right_upper_wing" />
+    <exclude name="excl_left_fore_wing__right_fore_wing" body1="left_fore_wing" body2="right_fore_wing" />
+    <exclude name="excl_right_upper_wing__right_fore_wing" body1="right_upper_wing" body2="right_fore_wing" />
+  </contact>
+</mujoco>
